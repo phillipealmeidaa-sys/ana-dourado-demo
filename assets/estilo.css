@@ -260,3 +260,15 @@ footer .rascunho{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padd
 .dep figcaption b{display:block;font-weight:500}
 .dep figcaption span{font-size:14px;color:var(--suave)}
 @media (max-width:760px){.dep-grade{grid-template-columns:minmax(0,1fr)}}
+.acoes-sobre{display:flex;flex-wrap:wrap;gap:12px}
+.google-nota{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;background:var(--areia);border:1px solid var(--linha);border-radius:var(--raio);padding:22px 26px}
+.google-nota b{font:300 34px/1 var(--titulo);color:var(--mar);display:flex;align-items:center;gap:10px}
+.google-nota b .estrelas{font-size:20px;color:var(--dourado);letter-spacing:2px}
+.google-nota > div > span{font-size:15px;color:var(--suave)}
+.acoes-google{display:flex;flex-wrap:wrap;gap:10px}
+.insta{background:var(--mar);color:#fff;padding:56px 0}
+.insta .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.insta h2{font-size:clamp(28px,4vw,42px)}
+.insta p{color:rgba(255,255,255,.78);margin:10px 0 0;max-width:520px}
+.insta em{color:var(--dourado-claro)}
+@media (max-width:640px){.acoes-google .btn,.insta .btn{width:100%}}

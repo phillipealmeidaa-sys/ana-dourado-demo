@@ -8,6 +8,8 @@ const ANA = {
   nome: "Ana Cláudia Dourado", curto: "Ana Dourado", creci: "CRECI PB 16673F",
   whatsapp: "5583986314748", zapVisivel: "(83) 98631-4748",
   instagram: "https://www.instagram.com/anaclaudiadouradocorretora/",
+  google: "https://maps.google.com/maps?cid=2895020533561019296", // perfil "Ana Dourado Corretora de Imóveis" (5,0 com 17 avaliações em 28/11/2026)
+  avaliar: "https://search.google.com/local/writereview?placeid=ChIJy93-JQ17C6cRoMtdONYtLSg",
 };
 
 // capa = número da foto que abre a galeria. preco = null quando a ficha não traz o valor.
@@ -79,7 +81,7 @@ const IMOVEIS = [
     detalhes: ["5 quartos, sendo 2 suítes", "2 vagas de garagem", "Casa ampla e bem conservada", "Terreno de 800 m²", "Espaço para toda a família"],
     lazer: ["Piscina", "Churrasqueira"],
     local: "Em uma área residencial de Cruz das Armas, João Pessoa/PB, perto do Exército, do DNIT e da Caixa Econômica Federal, com acesso fácil a serviços e comércio.", tags: "" },
-  { slug: "cobertura-bancarios", tipo: "Cobertura", bairro: "Bancários", cidade: "João Pessoa", preco: null, area: 172, quartos: 3, suites: 1, vagas: 2, mar: "", capa: 2,
+  { slug: "cobertura-bancarios", tipo: "Cobertura", bairro: "Bancários", cidade: "João Pessoa", preco: 480000, area: 172, quartos: 3, suites: 1, vagas: 2, mar: "", capa: 2,
     titulo: "Cobertura linear nos Bancários", chamada: "Área aberta com vista para João Pessoa",
     texto: "Cobertura linear de 172 m², toda em um andar só, com 3 quartos (1 suíte) e 2 vagas. A área aberta tem vista para a cidade e espaço gourmet com churrasqueira. Fica nos Bancários, perto das universidades e da região das Três Ruas: um bairro completo, com tudo o que você precisa no dia a dia.",
     detalhes: ["3 quartos, sendo 1 suíte", "2 vagas de garagem", "Cobertura linear, em um andar só", "Área aberta com vista para João Pessoa", "Lavabo e depósito"],
@@ -109,6 +111,7 @@ const ICONES = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 <symbol id="i-terreno" viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></symbol>
 </svg>`;
 const ico = (n) => `<svg class="ico"><use href="#i-${n}"/></svg>`;
+const IGSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>`;
 const ZAPSVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2c.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 
 function head({ titulo, desc, base, extra = "", caminho = "" }) {
@@ -131,11 +134,11 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="${base}assets/estilo.css?v=9">
+<link rel="stylesheet" href="${base}assets/estilo.css?v=10">
 <script>
   /* Configuração de rastreio e contato. IDs de Pixel/GA4/Ads são públicos; nunca coloque senha ou token aqui. */
   window.SITE = {
-    META_PIXEL_ID: "",          // preencher quando a campanha estiver pronta
+    META_PIXEL_ID: "1880235259648917", // "Pixel Ana dourado", conta Quirk Conta nova ANA DOURADO
     GA4_ID: "",
     GOOGLE_ADS_ID: "AW-17138144727", // tag que já estava no site antigo dela (Hostinger)
     ADS_LEAD_LABEL: "",
@@ -148,7 +151,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
   };
 </script>
 <script src="${base}assets/site.js" defer></script>
-<script src="${base}assets/imoveis.js?v=9" defer></script>
+<script src="${base}assets/imoveis.js?v=10" defer></script>
 ${extra}
 </head>`;
 }
@@ -177,7 +180,8 @@ function rodape(base) {
     </div>
     <div>
       <a href="${base}./#encomende" data-whatsapp data-local="rodape">WhatsApp ${ANA.zapVisivel}</a><br>
-      <a href="${ANA.instagram}" target="_blank" rel="noopener">Instagram @anaclaudiadouradocorretora</a>
+      <a href="${ANA.instagram}" target="_blank" rel="noopener">Instagram @anaclaudiadouradocorretora</a><br>
+      <a href="${ANA.avaliar}" target="_blank" rel="noopener">Avalie a Ana no Google</a>
     </div>
     <div>
       <a href="${base}privacidade.html">Política de privacidade</a><br>
@@ -215,7 +219,7 @@ function inicial() {
   const desc = "Apartamentos, flats e casas à venda em Cabedelo e João Pessoa, perto do mar. Atendimento direto com a corretora Ana Dourado, CRECI PB 16673F.";
   return `${head({ titulo: "Ana Dourado · Imóveis perto do mar em Cabedelo e João Pessoa", desc, base: "", caminho: "",
     extra: `<link rel="preload" as="image" href="img/topo-orla-1600.webp" imagesrcset="img/topo-orla-1600.webp 1600w, img/topo-orla.webp 2400w" imagesizes="100vw" media="(min-width:701px)"><link rel="preload" as="image" href="img/topo-orla-celular.webp" media="(max-width:700px)">
-<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "RealEstateAgent", name: "Ana Dourado · Imóveis Cabedelo e João Pessoa", description: desc, telephone: "+55 83 98631-4748", areaServed: ["Cabedelo, PB", "João Pessoa, PB"], sameAs: [ANA.instagram] })}</script>` })}
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "RealEstateAgent", name: "Ana Dourado · Imóveis Cabedelo e João Pessoa", description: desc, telephone: "+55 83 98631-4748", areaServed: ["Cabedelo, PB", "João Pessoa, PB"], sameAs: [ANA.instagram, ANA.google], url: SITE_URL, image: SITE_URL + "img/ana-retrato.webp" })}</script>` })}
 <body class="tem-barra">
 ${topo("")}
 <main>
@@ -339,7 +343,7 @@ ${topo("")}
         <div><b>7 vendas em 10 dias</b><span>no começo de 2026</span></div>
         <div><b>${ANA.creci}</b><span>corretora registrada</span></div>
       </div>
-      <a class="btn btn-mar" href="#encomende" data-whatsapp data-local="sobre">${ZAPSVG}Conversar com a Ana</a>
+      <div class="acoes-sobre"><a class="btn btn-mar" href="#encomende" data-whatsapp data-local="sobre">${ZAPSVG}Conversar com a Ana</a><a class="btn btn-linha" style="color:var(--mar)" href="${ANA.instagram}" target="_blank" rel="noopener">${IGSVG}Ver o Instagram</a></div>
     </div>
   </div>
 </section>
@@ -351,6 +355,24 @@ ${topo("")}
       <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>A Ana é muito confiável e resolutiva. Nos ajudou a encontrar o imóvel que procurávamos. Recomendo!</blockquote><figcaption><b>Elizete Estevam</b></figcaption></figure>
       <figure class="dep"><div class="estrelas" aria-label="5 estrelas">★★★★★</div><blockquote>O atendimento foi ótimo! A Ana realmente conhece o mercado imobiliário e encontrou o apê perfeito.</blockquote><figcaption><b>Ludmila Andrade</b><span>João Pessoa</span></figcaption></figure>
     </div>
+    <div class="google-nota">
+      <div><b>5,0 <span class="estrelas" aria-hidden="true">★★★★★</span></b><span>no Google · 17 avaliações</span></div>
+      <div class="acoes-google">
+        <a class="btn btn-linha" style="color:var(--mar)" href="${ANA.google}" target="_blank" rel="noopener">Ver as avaliações no Google</a>
+        <a class="btn btn-ouro" href="${ANA.avaliar}" target="_blank" rel="noopener">★ Já foi atendido? Avalie a Ana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="insta" id="instagram">
+  <div class="wrap">
+    <div>
+      <p class="kicker" style="color:var(--dourado-claro)">Instagram</p>
+      <h2>Acompanhe a Ana <em>no Instagram</em></h2>
+      <p>Imóveis novos, vídeos por dentro de cada um e dicas do mercado em Cabedelo e João Pessoa.</p>
+    </div>
+    <a class="btn btn-ouro" href="${ANA.instagram}" target="_blank" rel="noopener">${IGSVG}@anaclaudiadouradocorretora</a>
   </div>
 </section>
 </main>
