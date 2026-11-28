@@ -108,8 +108,18 @@
     d.querySelector(".nao").onclick = function () { consentir(false); };
     document.body.appendChild(d);
   }
+  /* Pixel Quirk (rastreamento próprio): segue a mesma escolha do aviso de cookies */
+  function quirk(sim) {
+    var tenta = function () {
+      if (!window.QuirkPixel) return false;
+      if (local.get("qk_consent") !== (sim ? "sim" : "nao")) window.QuirkPixel.consentir(sim);
+      return true;
+    };
+    if (!tenta()) { var n = 0, t = setInterval(function () { if (tenta() || ++n > 40) clearInterval(t); }, 250); }
+  }
   function consentir(sim) {
     local.set("cookies", sim ? "sim" : "nao");
+    quirk(sim);
     gtag("consent", "update", sim ? PERMITIDO : NEGADO);
     if (sim) ligaPixel();
     var d = document.getElementById("ck"); if (d) d.remove();
@@ -217,7 +227,8 @@
 
   function iniciar() {
     var escolha = local.get("cookies");
-    if (escolha === "sim") { gtag("consent", "update", PERMITIDO); ligaPixel(); }
+    if (escolha === "sim") { gtag("consent", "update", PERMITIDO); ligaPixel(); quirk(true); }
+    else if (escolha === "nao") quirk(false);
     else if (!escolha && (RASTREIO || TESTE)) avisoCookies();
     document.querySelectorAll("[data-cookies]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); avisoCookies(); });

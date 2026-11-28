@@ -134,7 +134,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="${base}assets/estilo.css?v=10">
+<link rel="stylesheet" href="${base}assets/estilo.css?v=11">
 <script>
   /* Configuração de rastreio e contato. IDs de Pixel/GA4/Ads são públicos; nunca coloque senha ou token aqui. */
   window.SITE = {
@@ -150,8 +150,9 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
     PRIVACIDADE_URL: "${base}privacidade.html"
   };
 </script>
-<script src="${base}assets/site.js" defer></script>
-<script src="${base}assets/imoveis.js?v=10" defer></script>
+<script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
+<script src="${base}assets/site.js?v=11" defer></script>
+<script src="${base}assets/imoveis.js?v=11" defer></script>
 ${extra}
 </head>`;
 }

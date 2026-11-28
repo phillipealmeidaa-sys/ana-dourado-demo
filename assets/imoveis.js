@@ -100,3 +100,32 @@
     });
   }
 })();
+
+/* Pixel Quirk: nome de cada botão e eventos da página (busca, filtros, fotos, vídeo).
+   Só vai para o servidor se a pessoa aceitou os cookies (o pixel confere). */
+(function () {
+  "use strict";
+  var pagina = (location.pathname.match(/imoveis\/([^/.]+)/) || [])[1] || "inicio";
+  function nome(el, n) { if (el && !el.hasAttribute("data-qk-evento")) el.setAttribute("data-qk-evento", n.slice(0, 60)); }
+  function ev(n, d) { try { if (window.QuirkPixel) window.QuirkPixel.evento(n, d || {}); } catch (e) {} }
+  document.querySelectorAll("[data-whatsapp]").forEach(function (a) { nome(a, "whatsapp_" + (a.getAttribute("data-local") || "link") + (pagina !== "inicio" ? "_" + pagina : "")); });
+  document.querySelectorAll("a.card").forEach(function (a) { var m = (a.getAttribute("href") || "").match(/imoveis\/([^/.]+)/); if (m) nome(a, "card_" + m[1]); });
+  document.querySelectorAll("[data-atalho]").forEach(function (b) { nome(b, "atalho_" + b.getAttribute("data-atalho")); });
+  document.querySelectorAll('a[href*="instagram.com"]').forEach(function (a) { nome(a, "instagram_" + (a.closest("footer") ? "rodape" : a.closest("#instagram") ? "secao" : a.closest("#sobre") ? "sobre" : "link")); });
+  document.querySelectorAll('a[href*="writereview"]').forEach(function (a) { nome(a, "avaliar_google_" + (a.closest("footer") ? "rodape" : "secao")); });
+  document.querySelectorAll('a[href*="maps.google.com"]').forEach(function (a) { nome(a, "ver_avaliacoes_google"); });
+  document.querySelectorAll(".topo nav a:not(.btn)").forEach(function (a) { nome(a, "menu_" + (a.getAttribute("href") || "").split("#")[1]); });
+  document.querySelectorAll(".galeria-caixa .todas").forEach(function (b) { nome(b, "ver_todas_fotos_" + pagina); });
+  document.querySelectorAll('a.mapa').forEach(function (a) { nome(a, "mapa_bairro_" + pagina); });
+  var busca = document.getElementById("busca");
+  if (busca) busca.addEventListener("submit", function () { ev("busca", { bairro: busca.bairro.value || "todos", tipo: busca.tipo.value || "todos", de: busca.de.value || "0", ate: busca.ate.value || "sem_limite" }); });
+  document.querySelectorAll("[data-atalho]").forEach(function (b) { b.addEventListener("click", function () { ev("atalho", { qual: b.getAttribute("data-atalho") }); }); });
+  var ordem = document.getElementById("ordem");
+  if (ordem) ordem.addEventListener("change", function () { ev("ordenar", { como: ordem.value || "destaques" }); });
+  document.querySelectorAll("[data-abre]").forEach(function (b) { b.addEventListener("click", function () { ev("fotos_abertas", { imovel: pagina, foto: Number(b.getAttribute("data-abre")) + 1 }); }); });
+  document.querySelectorAll("video").forEach(function (v) {
+    var marcou = {};
+    v.addEventListener("play", function () { if (!marcou.p) { marcou.p = 1; ev("video_play", { imovel: pagina }); } });
+    v.addEventListener("timeupdate", function () { if (!v.duration) return; var p = Math.floor(v.currentTime / v.duration * 4) * 25; if (p >= 50 && !marcou[p]) { marcou[p] = 1; ev("video_assistiu", { imovel: pagina, pct: p }); } });
+  });
+})();
