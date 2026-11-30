@@ -272,3 +272,13 @@ footer .rascunho{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padd
 .insta p{color:rgba(255,255,255,.78);margin:10px 0 0;max-width:520px}
 .insta em{color:var(--dourado-claro)}
 @media (max-width:640px){.acoes-google .btn,.insta .btn{width:100%}}
+
+/* avaliações correndo, uma do lado da outra (para quando o mouse passa por cima) */
+.dep-faixa{overflow:hidden;margin:0 -16px;padding:4px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.dep-trilho{display:flex;gap:20px;width:max-content;animation:correr 90s linear infinite}
+.dep-faixa:hover .dep-trilho,.dep-faixa:focus-within .dep-trilho{animation-play-state:paused}
+.dep-trilho .dep{width:340px;flex:none;display:flex;flex-direction:column}
+.dep-trilho .dep blockquote{font-size:20px;flex:1}
+@keyframes correr{to{transform:translateX(calc(-50% - 10px))}}
+@media (max-width:640px){.dep-trilho .dep{width:280px}.dep-trilho{animation-duration:70s}}
+@media (prefers-reduced-motion:reduce){.dep-trilho{animation:none}.dep-faixa{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
