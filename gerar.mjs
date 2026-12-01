@@ -146,6 +146,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
     ADS_LEAD_LABEL: "uAaCCJ2ZicMdEPbLpqhF",     // formulário enviado (depois de validado)
     ADS_WHATSAPP_LABEL: "Bwd5CJeZicMdEPbLpqhF", // clique em qualquer botão de WhatsApp
     ADS_TEL_LABEL: "fpp4CJqZicMdEPbLpqhF",      // clique em link tel:
+    ADS_PAGEVIEW_LABEL: "fqVkCLzokMMdEPbLpqhF", // visualização de página (cada página aberta, depois do aceite)
     WHATSAPP: "${ANA.whatsapp}",
     WHATSAPP_MSG: "Olá, Ana! Vim pelo site e quero ajuda para encontrar um imóvel.",
     FORM_ENDPOINT: "",          // URL do Apps Script da planilha (ver LEIAME). Vazio = o pedido vai para o WhatsApp

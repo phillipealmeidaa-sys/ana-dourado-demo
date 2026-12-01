@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var C = Object.assign({
-    META_PIXEL_ID: "", GA4_ID: "", GOOGLE_ADS_ID: "", ADS_LEAD_LABEL: "", ADS_WHATSAPP_LABEL: "", ADS_TEL_LABEL: "",
+    META_PIXEL_ID: "", GA4_ID: "", GOOGLE_ADS_ID: "", ADS_LEAD_LABEL: "", ADS_WHATSAPP_LABEL: "", ADS_TEL_LABEL: "", ADS_PAGEVIEW_LABEL: "",
     WHATSAPP: "", WHATSAPP_MSG: "Olá! Vim pelo site.",
     FORM_ENDPOINT: "", FORM_DESTINO: "planilha", // "planilha", "whatsapp" ou "planilha+whatsapp"
     PRIVACIDADE_URL: "privacidade.html"
@@ -63,6 +63,8 @@
     var url = location.origin + location.pathname; // sem parâmetros: nenhum dado pessoal na URL vai junto
     if (C.GA4_ID) gtag("config", C.GA4_ID, { page_location: url });
     if (C.GOOGLE_ADS_ID) gtag("config", C.GOOGLE_ADS_ID, { url_passthrough: false, page_location: url });
+    // conversão "Visualização de página" (padrão Quirk, 01/12/2026): 1 por página aberta, só depois do aceite
+    if (C.GOOGLE_ADS_ID && C.ADS_PAGEVIEW_LABEL) gtag("event", "conversion", { send_to: C.GOOGLE_ADS_ID + "/" + C.ADS_PAGEVIEW_LABEL });
   }
 
   /* ---------- Pixel da Meta: só liga depois do "Aceitar" ---------- */
