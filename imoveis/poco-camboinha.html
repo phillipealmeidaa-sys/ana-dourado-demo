@@ -22,9 +22,12 @@
   window.SITE = {
     META_PIXEL_ID: "1880235259648917", // "Pixel Ana dourado", conta Quirk Conta nova ANA DOURADO
     GA4_ID: "",
-    GOOGLE_ADS_ID: "", // 30/11/2026: a etiqueta AW-17138144727 agora é carregada pelo Pixel Quirk, só depois do "Aceitar" (antes carregava antes do aceite)
-    ADS_LEAD_LABEL: "",
-    ADS_WHATSAPP_LABEL: "",
+    // 01/12/2026: conta NOVA do Google Ads da Ana (492-990-4000). Só carrega depois do "Aceitar" (Sierra), sem GTM e sem GA.
+    // A etiqueta antiga AW-17138144727 segue carregada pelo Pixel Quirk, também só depois do aceite.
+    GOOGLE_ADS_ID: "AW-18606564854",
+    ADS_LEAD_LABEL: "uAaCCJ2ZicMdEPbLpqhF",     // formulário enviado (depois de validado)
+    ADS_WHATSAPP_LABEL: "Bwd5CJeZicMdEPbLpqhF", // clique em qualquer botão de WhatsApp
+    ADS_TEL_LABEL: "fpp4CJqZicMdEPbLpqhF",      // clique em link tel:
     WHATSAPP: "5583986314748",
     WHATSAPP_MSG: "Olá, Ana! Vim pelo site e quero ajuda para encontrar um imóvel.",
     FORM_ENDPOINT: "",          // URL do Apps Script da planilha (ver LEIAME). Vazio = o pedido vai para o WhatsApp
@@ -33,7 +36,7 @@
   };
 </script>
 <script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
-<script src="../assets/site.js?v=13" defer></script>
+<script src="../assets/site.js?v=14" defer></script>
 <script src="../assets/imoveis.js?v=13" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Apartamento com 3 suítes perto do mar no Poço","description":"Apartamento de 160 m², com 3 suítes e 2 vagas, perto do mar, entre o Poço e Camboinha, uma região privilegiada do litoral paraibano. O condomínio tem piscina, churrasqueira e salão de festas.","image":"img/poco-camboinha/05.webp","about":{"@type":"Apartment","floorSize":{"@type":"QuantitativeValue","value":160,"unitCode":"MTK"},"numberOfRooms":3,"address":{"@type":"PostalAddress","addressLocality":"Cabedelo","addressRegion":"PB","addressCountry":"BR","streetAddress":"Poço"}},"offers":{"@type":"Offer","price":2250000,"priceCurrency":"BRL"}}</script>
 <style>@media (min-width:761px){.so-celular{display:none!important}}</style>

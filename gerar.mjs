@@ -140,9 +140,12 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
   window.SITE = {
     META_PIXEL_ID: "1880235259648917", // "Pixel Ana dourado", conta Quirk Conta nova ANA DOURADO
     GA4_ID: "",
-    GOOGLE_ADS_ID: "", // 30/11/2026: a etiqueta AW-17138144727 agora é carregada pelo Pixel Quirk, só depois do "Aceitar" (antes carregava antes do aceite)
-    ADS_LEAD_LABEL: "",
-    ADS_WHATSAPP_LABEL: "",
+    // 01/12/2026: conta NOVA do Google Ads da Ana (492-990-4000). Só carrega depois do "Aceitar" (Sierra), sem GTM e sem GA.
+    // A etiqueta antiga AW-17138144727 segue carregada pelo Pixel Quirk, também só depois do aceite.
+    GOOGLE_ADS_ID: "AW-18606564854",
+    ADS_LEAD_LABEL: "uAaCCJ2ZicMdEPbLpqhF",     // formulário enviado (depois de validado)
+    ADS_WHATSAPP_LABEL: "Bwd5CJeZicMdEPbLpqhF", // clique em qualquer botão de WhatsApp
+    ADS_TEL_LABEL: "fpp4CJqZicMdEPbLpqhF",      // clique em link tel:
     WHATSAPP: "${ANA.whatsapp}",
     WHATSAPP_MSG: "Olá, Ana! Vim pelo site e quero ajuda para encontrar um imóvel.",
     FORM_ENDPOINT: "",          // URL do Apps Script da planilha (ver LEIAME). Vazio = o pedido vai para o WhatsApp
@@ -151,7 +154,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
   };
 </script>
 <script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
-<script src="${base}assets/site.js?v=13" defer></script>
+<script src="${base}assets/site.js?v=14" defer></script>
 <script src="${base}assets/imoveis.js?v=13" defer></script>
 ${extra}
 </head>`;

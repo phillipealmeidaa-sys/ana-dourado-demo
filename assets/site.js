@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var C = Object.assign({
-    META_PIXEL_ID: "", GA4_ID: "", GOOGLE_ADS_ID: "", ADS_LEAD_LABEL: "", ADS_WHATSAPP_LABEL: "",
+    META_PIXEL_ID: "", GA4_ID: "", GOOGLE_ADS_ID: "", ADS_LEAD_LABEL: "", ADS_WHATSAPP_LABEL: "", ADS_TEL_LABEL: "",
     WHATSAPP: "", WHATSAPP_MSG: "Olá! Vim pelo site.",
     FORM_ENDPOINT: "", FORM_DESTINO: "planilha", // "planilha", "whatsapp" ou "planilha+whatsapp"
     PRIVACIDADE_URL: "privacidade.html"
@@ -44,20 +44,25 @@
     painel.textContent = "MODO TESTE · último evento: " + nome;
   }
 
-  /* ---------- Google tag com Consent Mode v2 (começa negado) ---------- */
+  /* ---------- Google tag: só carrega DEPOIS do "Aceitar" (Sierra, 29/11): nada vai ao Google antes do aceite ---------- */
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
+  window.gtag = window.gtag || gtag;
   var NEGADO = { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
-  var PERMITIDO = { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" };
-  gtag("consent", "default", Object.assign({ wait_for_update: 500 }, NEGADO));
+  var PERMITIDO = { ad_storage: "granted", analytics_storage: "denied", ad_user_data: "granted", ad_personalization: "granted" };
+  gtag("consent", "default", NEGADO);
   var G_ID = C.GA4_ID || C.GOOGLE_ADS_ID;
+  var googleLigado = false;
   function carrega(src) { var s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); }
-  if (G_ID) {
+  function ligaGoogle() {
+    if (googleLigado || !G_ID) return;
+    googleLigado = true;
+    gtag("consent", "update", PERMITIDO);
     carrega("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(G_ID));
     gtag("js", new Date());
-    if (C.GA4_ID) gtag("config", C.GA4_ID);
-    if (C.GOOGLE_ADS_ID) gtag("config", C.GOOGLE_ADS_ID);
+    var url = location.origin + location.pathname; // sem parâmetros: nenhum dado pessoal na URL vai junto
+    if (C.GA4_ID) gtag("config", C.GA4_ID, { page_location: url });
+    if (C.GOOGLE_ADS_ID) gtag("config", C.GOOGLE_ADS_ID, { url_passthrough: false, page_location: url });
   }
 
   /* ---------- Pixel da Meta: só liga depois do "Aceitar" ---------- */
@@ -73,16 +78,16 @@
   /* ---------- eventos de conversão ---------- */
   var MAPA = {
     lead: { ga: "generate_lead", fb: "Lead", ads: C.ADS_LEAD_LABEL },
-    whatsapp: { ga: "clique_whatsapp", fb: "Contact", ads: C.ADS_WHATSAPP_LABEL }
+    whatsapp: { ga: "clique_whatsapp", fb: "Contact", ads: C.ADS_WHATSAPP_LABEL },
+    telefone: { ga: "clique_telefone", fb: "Contact", ads: C.ADS_TEL_LABEL }
   };
   function rastrear(tipo, dados) {
     var m = MAPA[tipo] || { ga: tipo };
     dados = dados || {};
-    if (G_ID) {
-      gtag("event", m.ga, dados);
-      if (m.ads && C.GOOGLE_ADS_ID) gtag("event", "conversion", { send_to: C.GOOGLE_ADS_ID + "/" + m.ads });
-    } else {
-      window.dataLayer.push(Object.assign({ event: m.ga }, dados));
+    // sem aceite, nada vai ao Google (nem fica na fila para ir depois)
+    if (googleLigado) {
+      if (C.GA4_ID) gtag("event", m.ga, dados);
+      if (m.ads && C.GOOGLE_ADS_ID) gtag("event", "conversion", { send_to: C.GOOGLE_ADS_ID + "/" + m.ads, transport_type: "beacon" });
     }
     if (window.fbq && m.fb) window.fbq("track", m.fb, dados);
     log(m.ga, dados);
@@ -120,8 +125,7 @@
   function consentir(sim) {
     local.set("cookies", sim ? "sim" : "nao");
     quirk(sim);
-    gtag("consent", "update", sim ? PERMITIDO : NEGADO);
-    if (sim) ligaPixel();
+    if (sim) { ligaGoogle(); ligaPixel(); } else if (googleLigado) gtag("consent", "update", NEGADO);
     var d = document.getElementById("ck"); if (d) d.remove();
     log("consentimento", { aceitou: sim });
   }
@@ -133,11 +137,23 @@
       if (!C.WHATSAPP) return;
       a.href = linkZap(a.getAttribute("data-whatsapp") || C.WHATSAPP_MSG);
       a.target = "_blank"; a.rel = "noopener";
-      a.addEventListener("click", function (e) {
-        rastrear("whatsapp", { local: a.getAttribute("data-local") || "" });
-        if (TESTE) { e.preventDefault(); log("abriria_whatsapp", { url: a.href }); }
-      });
+      // o nome do botão para o Pixel Quirk (data-qk-evento) é posto pelo imoveis.js, com a página junto
     });
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+      if (!a.hasAttribute("data-qk-evento")) a.setAttribute("data-qk-evento", "telefone_" + (a.getAttribute("data-local") || "link"));
+    });
+  }
+  /* Um ouvinte só, para TODO link de WhatsApp (com data-whatsapp ou wa.me/api.whatsapp) e todo tel:.
+     Uma conversão por clique; não segura a navegação (o link abre na hora, a etiqueta manda em segundo plano). */
+  var ZAP_RE = /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i;
+  function cliqueContato(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    var tipo = (a.hasAttribute("data-whatsapp") || ZAP_RE.test(a.href)) ? "whatsapp" : /^tel:/i.test(href) ? "telefone" : null;
+    if (!tipo) return;
+    rastrear(tipo, { local: a.getAttribute("data-local") || "" });
+    if (TESTE) { e.preventDefault(); log(tipo === "whatsapp" ? "abriria_whatsapp" : "abriria_ligacao", { url: a.href }); }
   }
 
   /* ---------- formulário de lead ---------- */
@@ -227,13 +243,14 @@
 
   function iniciar() {
     var escolha = local.get("cookies");
-    if (escolha === "sim") { gtag("consent", "update", PERMITIDO); ligaPixel(); quirk(true); }
+    if (escolha === "sim") { ligaGoogle(); ligaPixel(); quirk(true); }
     else if (escolha === "nao") quirk(false);
     else if (!escolha && (RASTREIO || TESTE)) avisoCookies();
     document.querySelectorAll("[data-cookies]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); avisoCookies(); });
     });
     prepararZap(); prepararForms(); barraFixa();
+    document.addEventListener("click", cliqueContato);
     log("page_view", { pagina: location.pathname });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
