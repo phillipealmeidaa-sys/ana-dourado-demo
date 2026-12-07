@@ -110,6 +110,7 @@
     var d = document.createElement("div");
     d.className = "ck"; d.id = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
     d.innerHTML = '<p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você escolhe. Saiba mais na <a href="' + C.PRIVACIDADE_URL + '">Política de privacidade</a>.</p>' +
+      '<p style="padding:10px 12px;border-radius:8px;background:#eef3fb;border:1px solid #c9d8f0"><b>Localização:</b> com o seu aceite, também usamos a sua localização aproximada, apenas o bairro, para entender de onde vêm as visitas. Não guardamos o ponto exato. Se o seu aparelho pedir permissão, você pode negar.</p>' +
       '<div><button type="button" class="nao">Só os necessários</button><button type="button" class="sim">Aceitar</button></div>';
     d.querySelector(".sim").onclick = function () { consentir(true); };
     d.querySelector(".nao").onclick = function () { consentir(false); };
@@ -120,12 +121,15 @@
     var tenta = function () {
       if (!window.QuirkPixel) return false;
       if (local.get("qk_consent") !== (sim ? "sim" : "nao")) window.QuirkPixel.consentir(sim);
+      if (sim && window.QuirkPixel.bairro) window.QuirkPixel.bairro();
       return true;
     };
     if (!tenta()) { var n = 0, t = setInterval(function () { if (tenta() || ++n > 40) clearInterval(t); }, 250); }
   }
   function consentir(sim) {
     local.set("cookies", sim ? "sim" : "nao");
+    local.set("cookies_v", "2026-12-07"); // aviso com a localização (bairro): quem aceitou o texto antigo é perguntado de novo
+    try { if (sim) localStorage.setItem("qk_geo_ok", "1"); else localStorage.removeItem("qk_geo_ok"); } catch (e) {}
     quirk(sim);
     if (sim) { ligaGoogle(); ligaPixel(); } else if (googleLigado) gtag("consent", "update", NEGADO);
     var d = document.getElementById("ck"); if (d) d.remove();
@@ -245,6 +249,7 @@
 
   function iniciar() {
     var escolha = local.get("cookies");
+    if (escolha === "sim" && local.get("cookies_v") !== "2026-12-07") escolha = null; // texto novo: pergunta de novo
     if (escolha === "sim") { ligaGoogle(); ligaPixel(); quirk(true); }
     else if (escolha === "nao") quirk(false);
     else if (!escolha && (RASTREIO || TESTE)) avisoCookies();
