@@ -235,7 +235,7 @@ ${topo("")}
   </picture>
   <div class="wrap">
     <p class="kicker">Ana Dourado · Corretora de imóveis</p>
-    <h1>Seu próximo endereço <em>perto do mar.</em></h1>
+    <h1>Corretora de imóveis em João Pessoa e Cabedelo, <em>perto do mar.</em></h1>
     <p class="sub">Apartamentos, flats e casas selecionados em Cabedelo e João Pessoa, com atendimento direto de quem conhece cada praia.</p>
     <div class="acoes">
       <a class="btn btn-ouro" href="#imoveis">Ver os imóveis</a>
