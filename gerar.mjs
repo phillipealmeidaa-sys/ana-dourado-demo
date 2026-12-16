@@ -185,6 +185,7 @@ function rodape(base) {
     </div>
     <div>
       <a href="${base}./#encomende" data-whatsapp data-local="rodape">WhatsApp ${ANA.zapVisivel}</a><br>
+      <a href="tel:+5583986314748" data-local="rodape">Ligar (83) 98631-4748</a><br>
       <a href="${ANA.instagram}" target="_blank" rel="noopener">Instagram @anaclaudiadouradocorretora</a><br>
       <a href="${ANA.avaliar}" target="_blank" rel="noopener">Avalie a Ana no Google</a>
     </div>
