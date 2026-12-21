@@ -63,13 +63,18 @@ h1 em,h2 em,h3 em{font-family:var(--serifa);font-style:italic;font-weight:500;co
 @media (max-width:860px){.busca form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.busca form>div:first-child{grid-column:1/-1}.busca .btn{grid-column:1/-1}}
 
 /* provas */
-.provas{padding:36px 0 10px}
-.provas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.provas li{padding:6px 14px;border-left:1px solid var(--linha)}
-.provas b{display:block;font:300 28px/1.1 var(--titulo);color:var(--mar)}
-.provas b em{font:italic 500 30px var(--serifa);color:var(--dourado)}
-.provas span{font-size:14px;color:var(--suave)}
-@media (max-width:760px){.provas ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}}
+.provas{padding:44px 0 10px}
+.provas-caixa{background:radial-gradient(120% 140% at 100% 0,var(--mar-3),var(--mar) 62%);color:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:40px 32px 34px;text-align:center}
+.provas-kicker{margin:0 0 8px;font:500 12px var(--titulo);letter-spacing:.22em;text-transform:uppercase;color:var(--dourado-claro)}
+.provas h2{margin:0 0 28px;color:#fff;font:300 clamp(24px,3vw,34px)/1.2 var(--titulo)}
+.provas h2 em{font-family:var(--serifa);font-style:italic;color:var(--dourado-claro)}
+.provas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.provas li{padding:24px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(216,185,126,.28);border-top:2px solid var(--dourado-claro)}
+.provas b{display:block;white-space:nowrap;font:300 clamp(36px,4vw,50px)/1 var(--titulo);color:#fff;margin-bottom:12px}
+.provas b em{font:italic 600 .78em var(--serifa);color:var(--dourado-claro)}
+.provas strong{display:block;font:500 15px/1.3 var(--titulo);margin-bottom:6px}
+.provas span{display:block;font-size:13px;line-height:1.5;color:rgba(255,255,255,.74)}
+@media (max-width:760px){.provas-caixa{padding:30px 14px 16px}.provas ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.provas li{padding:18px 10px}}
 
 section{padding:76px 0}
 .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:30px}

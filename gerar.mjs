@@ -134,7 +134,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="${base}assets/estilo.css?v=13">
+<link rel="stylesheet" href="${base}assets/estilo.css?v=14">
 <script>
   /* Configuração de rastreio e contato. IDs de Pixel/GA4/Ads são públicos; nunca coloque senha ou token aqui. */
   window.SITE = {
@@ -259,12 +259,16 @@ ${topo("")}
 
 <div class="provas">
   <div class="wrap">
-    <ul>
-      <li><b>630<em>+</em></b><span>clientes satisfeitos</span></li>
-      <li><b>Cabedelo <em>e</em> JP</b><span>Ponta de Campina, Camboinha e outras praias</span></li>
-      <li><b>1º <em>lugar</em></b><span>em VGC entre os agentes single da RE/MAX na Paraíba, 1º tri/2026</span></li>
-      <li><b>200<em>+</em></b><span>imóveis de qualidade</span></li>
-    </ul>
+    <div class="provas-caixa">
+      <p class="provas-kicker">Por que escolher a Ana</p>
+      <h2>Quem conhece a orla <em>ajuda você a acertar</em></h2>
+      <ul>
+        <li><b>5,0<em>★</em></b><strong>Nota no Google</strong><span>nas avaliações de quem já foi atendido</span></li>
+        <li><b>630<em>+</em></b><strong>Clientes satisfeitos</strong><span>em Cabedelo e João Pessoa</span></li>
+        <li><b>1º<em> lugar</em></b><strong>Destaque na Paraíba</strong><span>entre os agentes individuais da RE/MAX, em comissões, no 1º trimestre de 2026</span></li>
+        <li><b>200<em>+</em></b><strong>Imóveis de qualidade</strong><span>na praia e na cidade</span></li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -345,7 +349,7 @@ ${topo("")}
       <h2>Ana Cláudia <em>Dourado</em></h2>
       <p>Corretora de imóveis em Cabedelo e João Pessoa, especialista em ajudar quem está planejando morar perto do mar. Conhece de perto Ponta de Campina, Camboinha, Formosa e Intermares, e ajuda você a acertar na escolha, para morar ou para investir.</p>
       <div class="marcos">
-        <div><b>1º lugar em VGC</b><span>entre os agentes single da RE/MAX na Paraíba, 1º trimestre de 2026</span></div>
+        <div><b>1º lugar na Paraíba</b><span>entre os agentes individuais da RE/MAX, em comissões, no 1º trimestre de 2026</span></div>
         <div><b>7 vendas em 10 dias</b><span>no começo de 2026</span></div>
         <div><b>${ANA.creci}</b><span>corretora registrada</span></div>
       </div>
