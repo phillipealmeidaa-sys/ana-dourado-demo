@@ -154,7 +154,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
     PRIVACIDADE_URL: "${base}privacidade.html"
   };
 </script>
-<script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
+<script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-ponte="pago" data-ponte-nome="a Ana Dourado (corretora, CRECI PB 16673F)" data-ponte-contato="(83) 98631-4748" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
 <script src="${base}assets/site.js?v=15" defer></script>
 <script src="${base}assets/imoveis.js?v=13" defer></script>
 ${extra}
