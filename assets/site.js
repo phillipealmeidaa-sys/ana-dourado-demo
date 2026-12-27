@@ -109,7 +109,7 @@
     var st = document.createElement("style"); st.textContent = ESTILO; document.head.appendChild(st);
     var d = document.createElement("div");
     d.className = "ck"; d.id = "ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Aviso de cookies");
-    d.innerHTML = '<p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você escolhe. Saiba mais na <a href="' + C.PRIVACIDADE_URL + '">Política de privacidade</a>.</p>' +
+    d.innerHTML = '<p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você escolhe. Mesmo sem aceitar, contamos a visita em uma soma, sem saber quem é você. Saiba mais na <a href="' + C.PRIVACIDADE_URL + '">Política de privacidade</a>.</p>' +
       '<p style="padding:10px 12px;border-radius:8px;background:#eef3fb;border:1px solid #c9d8f0"><b>Localização:</b> com o seu aceite, também usamos a sua localização aproximada, apenas o bairro, para entender de onde vêm as visitas. Não guardamos o ponto exato. Se o seu aparelho pedir permissão, você pode negar.</p>' +
       '<div><button type="button" class="nao">Só os necessários</button><button type="button" class="sim">Aceitar</button></div>';
     d.querySelector(".sim").onclick = function () { consentir(true); };
