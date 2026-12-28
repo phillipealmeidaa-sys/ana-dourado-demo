@@ -21,6 +21,12 @@ const IMOVEIS = [
     detalhes: ["3 suítes, todas com vista para o mar", "Lavabo", "Cobertura linear, em um andar só", "Hall privativo", "Cozinha principal completa e ventilada", "DCE completo"],
     lazer: ["Piscina exclusiva com cascata", "Área gourmet com cozinha completa", "Churrasqueira", "Área aberta com vista para o mar"],
     local: "Na Avenida Cabo Branco, em João Pessoa/PB, com vista para o mar do Cabo Branco.", tags: "alto" },
+  { slug: "flat-cabo-branco", tipo: "Flat", bairro: "Cabo Branco", cidade: "João Pessoa", preco: 529000, area: 40, quartos: 0, suites: 0, vagas: 1, mar: "100 m da orla", capa: 1, porteira: true,
+    titulo: "Flat mobiliado no Cabo Branco", chamada: "Porteira fechada, a 100 m da orla",
+    texto: "Flat de 40 m² no Cabo Branco, em João Pessoa, a 100 metros da orla. É vendido de porteira fechada, já mobiliado: é chegar e morar, ou colocar para alugar e ter renda. Tem 1 vaga de garagem e portaria 24 horas. O prédio tem piscina com vista para o mar, churrasqueira, salão de festas, minimercado e bicicletário.",
+    detalhes: ["Porteira fechada, já mobiliado", "1 vaga de garagem", "Portaria 24 horas", "A 100 metros da orla", "Pronto para morar ou alugar"],
+    lazer: ["Piscina com vista para o mar", "Churrasqueira", "Salão de festas", "Minimercado", "Bicicletário"],
+    local: "No Cabo Branco, em João Pessoa/PB, a 100 metros da orla.", tags: "mar flat ate800" },
   { slug: "apto-intermares-elevador", tipo: "Apartamento", bairro: "Intermares", cidade: "Cabedelo", preco: 550000, area: 93, vagas: 1, mar: "", capa: 1, video: "apto-intermares-elevador",
     titulo: "Apartamento com elevador em Intermares", chamada: "93 m² com piscina no terraço do prédio",
     texto: "Apartamento de 93 m² em Intermares, em Cabedelo, com bom espaço interno, 1 vaga de garagem e elevador. O prédio tem piscina no terraço. Fica perto de academias, praças, padarias, da BR e de outros serviços.",
@@ -203,7 +209,7 @@ function card(im, base) {
   const f = num(im.capa);
   const ficha = [
     `<span>${ico("area")}${im.area} m²</span>`,
-    im.quartos ? `<span>${ico("cama")}${im.quartos} quartos</span>` : (im.tipo === "Flat" ? `<span>${ico("cama")}Studio</span>` : ""),
+    im.quartos ? `<span>${ico("cama")}${im.quartos} quartos</span>` : (im.tipo === "Flat" ? `<span>${ico("cama")}${im.porteira ? "Mobiliado" : "Studio"}</span>` : ""),
     im.suites ? `<span>${ico("suite")}${im.suites} ${im.suites > 1 ? "suítes" : "suíte"}</span>` : "",
     im.vagas ? `<span>${ico("carro")}${im.vagas} ${im.vagas > 1 ? "vagas" : "vaga"}</span>` : "",
   ].join("");
@@ -402,7 +408,7 @@ function pagina(im) {
   const ficha = [
     [ "area", `${im.area} m²`, im.terreno ? "construídos" : "de área" ],
     im.terreno ? [ "terreno", `${im.terreno} m²`, "de terreno" ] : null,
-    im.quartos ? [ "cama", `${im.quartos}`, "quartos" ] : (im.tipo === "Flat" ? [ "cama", "Studio", "mobiliado" ] : null),
+    im.quartos ? [ "cama", `${im.quartos}`, "quartos" ] : (im.tipo === "Flat" ? (im.porteira ? [ "cama", "Mobiliado", "porteira fechada" ] : [ "cama", "Studio", "mobiliado" ]) : null),
     im.suites ? [ "suite", `${im.suites}`, im.suites > 1 ? "suítes" : "suíte" ] : null,
     im.vagas ? [ "carro", `${im.vagas}`, im.vagas > 1 ? "vagas" : "vaga" ] : null,
     im.mar ? [ "onda", im.mar.replace(/ d[ao] (mar|praia|orla)$/, ""), /^\d/.test(im.mar) ? im.mar.replace(/^\d+ m /, "") : "localização" ] : null,
