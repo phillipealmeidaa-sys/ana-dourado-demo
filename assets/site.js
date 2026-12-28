@@ -195,6 +195,7 @@
     document.querySelectorAll("form[data-lead]").forEach(function (form) {
       form.setAttribute("novalidate", "");
       form.querySelectorAll('input[type="tel"]').forEach(mascaraTel);
+      numeroComecado(form);
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
         var hp = form.querySelector('[name="website"]');
@@ -232,6 +233,68 @@
     });
   }
 
+  /* ---------- número de quem começa e não envia (Phill 27/12; textos: Sierra e Genebra) ----------
+     Só o campo WhatsApp, só completo e só depois que a pessoa sai do campo. Vai uma vez, quando ela sai da página ou fica 90 s sem enviar. */
+  function numeroComecado(form) {
+    var campo = form.querySelector('input[name="whatsapp"]'), pronto = "", mandou = false, relogio;
+    if (!campo) return;
+    var p = document.createElement("p");
+    p.id = campo.id + "-aviso"; p.textContent = "Se você não terminar, podemos te chamar neste número para ajudar.";
+    p.style.cssText = "margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8";
+    campo.insertAdjacentElement("afterend", p); campo.setAttribute("aria-describedby", p.id);
+    function manda(saindo) {
+      if (mandou || TESTE || !pronto || form.hidden || !window.QuirkPixel || !window.QuirkPixel.numero) return;
+      mandou = window.QuirkPixel.numero(pronto, "form_comecado", saindo); clearTimeout(relogio);
+    }
+    campo.addEventListener("blur", function () {
+      var d = campo.value.replace(/\D/g, ""); pronto = /^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(d) ? d : "";
+      clearTimeout(relogio); if (pronto) relogio = setTimeout(function () { manda(false); }, 90000);
+    });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") manda(true); });
+    window.addEventListener("pagehide", function () { manda(true); });
+  }
+  /* ---------- botão "Receber fotos e preço" nas páginas de imóvel: abre um campo no próprio lugar, sem janela ---------- */
+  function iscaFotos() {
+    var ficha = document.querySelector(".corpo .ficha"); if (!ficha || !document.querySelector('form[data-lead="visita"]')) return;
+    var f = document.createElement("form"); f.setAttribute("novalidate", ""); f.className = "isca"; f.setAttribute("data-qk-fora", ""); f.style.cssText = "margin:20px 0";
+    f.innerHTML = '<button type="button" class="btn btn-ouro" data-abrir aria-expanded="false">Receber fotos e preço deste imóvel no WhatsApp</button>' +
+      '<div data-campo hidden><label for="isca-zap" style="display:block;font-weight:600;margin-bottom:6px">Seu WhatsApp</label><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<input id="isca-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" aria-describedby="isca-nota" style="flex:1 1 190px;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #b9c2cc;border-radius:10px;font:inherit;font-size:16px">' +
+      '<button type="submit" class="btn btn-ouro">Enviar</button></div><p data-aviso role="alert" style="margin:6px 0 0;color:#b42318;font-size:14px"></p>' +
+      '<p id="isca-nota" style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">Ao enviar, você aceita receber esta mensagem da Ana. Para parar, é só responder SAIR.</p></div>' +
+      '<p data-pronto hidden tabindex="-1" style="font-weight:600;margin:0">Pronto! Já já a Ana te chama no WhatsApp com as fotos e o valor.</p>';
+    ficha.insertAdjacentElement("afterend", f);
+    var q1 = function (s) { return f.querySelector(s); }, campo = q1("#isca-zap"), aviso = q1("[data-aviso]"), env = q1('[type="submit"]');
+    mascaraTel(campo);
+    q1("[data-abrir]").onclick = function () { this.hidden = true; this.style.display = "none"; q1("[data-campo]").hidden = false; campo.focus(); };
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); aviso.textContent = "";
+      var d = campo.value.replace(/\D/g, "");
+      if (!/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(d)) { aviso.textContent = "Confira o WhatsApp com DDD."; campo.setAttribute("aria-invalid", "true"); campo.focus(); return; }
+      campo.removeAttribute("aria-invalid");
+      var fim = function (ok) { // só diz "Pronto" quando o número chegou de verdade
+        env.disabled = false; if (!ok) { aviso.textContent = "Não consegui enviar agora. Tente de novo ou toque no botão do WhatsApp."; return; }
+        q1("[data-campo]").hidden = true; q1("[data-pronto]").hidden = false; q1("[data-pronto]").focus();
+      };
+      env.disabled = true;
+      if (TESTE) { log("pediu_fotos_preco", {}); fim(true); }
+      else if (!window.QuirkPixel || !window.QuirkPixel.numero) fim(false);
+      else window.QuirkPixel.numero(d, "isca_fotos_preco", false, fim);
+    });
+  }
+
+  /* O link flutuante "Preferências de cookies" some enquanto um aviso do número está na tela (Sierra 27/12). Ele continua no rodapé. */
+  function avisoLegivel() {
+    var av = document.querySelectorAll("#isca-nota, form[data-lead] input[name=whatsapp] + p"); if (!av.length || !("IntersectionObserver" in window)) return;
+    var st = document.createElement("style"); st.textContent = "html.aviso-na-tela #qk-pref{visibility:hidden!important}"; document.head.appendChild(st);
+    var vis = new Map(), io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { vis.set(x.target, x.isIntersecting); });
+      var tem = false; vis.forEach(function (v) { if (v) tem = true; });
+      document.documentElement.classList.toggle("aviso-na-tela", tem);
+    });
+    av.forEach(function (a) { io.observe(a); });
+  }
+
   /* ---------- barra fixa de ação no celular: some no topo e perto do formulário ---------- */
   function barraFixa() {
     var barra = document.querySelector("[data-barra-fixa]");
@@ -256,7 +319,7 @@
     document.querySelectorAll("[data-cookies]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); avisoCookies(); });
     });
-    prepararZap(); prepararForms(); barraFixa();
+    prepararZap(); prepararForms(); iscaFotos(); avisoLegivel(); barraFixa();
     document.addEventListener("click", cliqueContato);
     log("page_view", { pagina: location.pathname });
   }
