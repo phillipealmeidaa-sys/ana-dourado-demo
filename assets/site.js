@@ -253,20 +253,19 @@
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") manda(true); });
     window.addEventListener("pagehide", function () { manda(true); });
   }
-  /* ---------- botão "Receber fotos e preço" nas páginas de imóvel: abre um campo no próprio lugar, sem janela ---------- */
-  function iscaFotos() {
-    var ficha = document.querySelector(".corpo .ficha"); if (!ficha || !document.querySelector('form[data-lead="visita"]')) return;
-    var f = document.createElement("form"); f.setAttribute("novalidate", ""); f.className = "isca"; f.setAttribute("data-qk-fora", ""); f.style.cssText = "margin:20px 0";
-    f.innerHTML = '<button type="button" class="btn btn-ouro" data-abrir aria-expanded="false">Receber fotos e preço deste imóvel no WhatsApp</button>' +
-      '<div data-campo hidden><label for="isca-zap" style="display:block;font-weight:600;margin-bottom:6px">Seu WhatsApp</label><div style="display:flex;gap:8px;flex-wrap:wrap">' +
-      '<input id="isca-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" aria-describedby="isca-nota" style="flex:1 1 190px;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #b9c2cc;border-radius:10px;font:inherit;font-size:16px">' +
-      '<button type="submit" class="btn btn-ouro">Enviar</button></div><p data-aviso role="alert" style="margin:6px 0 0;color:#b42318;font-size:14px"></p>' +
-      '<p id="isca-nota" style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.8">Ao enviar, você aceita receber esta mensagem da Ana. Para parar, é só responder SAIR.</p></div>' +
-      '<p data-pronto hidden tabindex="-1" style="font-weight:600;margin:0">Pronto! Já já a Ana te chama no WhatsApp com as fotos e o valor.</p>';
-    ficha.insertAdjacentElement("afterend", f);
-    var q1 = function (s) { return f.querySelector(s); }, campo = q1("#isca-zap"), aviso = q1("[data-aviso]"), env = q1('[type="submit"]');
+  /* ---------- pedidos de número dentro da página, sem janela (Phill 27/12) ----------
+     tipo: isca_fotos_preco (página de imóvel), isca_opcoes (página inicial), volta_whatsapp (clicou no WhatsApp e voltou ao site) */
+  function caixaNumero(c) {
+    var f = document.createElement("form"), id = c.id; f.setAttribute("novalidate", ""); f.setAttribute("data-qk-fora", ""); f.className = c.classe;
+    f.innerHTML = (c.botao ? '<button type="button" class="btn btn-ouro" data-abrir>' + c.botao + '</button>' : '') +
+      '<div data-campo' + (c.botao ? ' hidden' : '') + '><label for="' + id + '-zap" style="display:block;font-weight:600;margin-bottom:6px">' + (c.rotulo || "Seu WhatsApp") + '</label><div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<input id="' + id + '-zap" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(00) 00000-0000" aria-describedby="' + id + '-nota" style="flex:1 1 170px;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #b9c2cc;border-radius:10px;font:inherit;font-size:16px;color:#14212b;background:#fff">' +
+      '<button type="submit" class="btn btn-ouro">Enviar</button></div><p data-aviso role="alert" style="margin:6px 0 0;color:' + (c.escuro ? "#ffc9c2" : "#b42318") + ';font-size:14px"></p>' +
+      '<p id="' + id + '-nota" style="margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.85">Ao enviar, você aceita receber esta mensagem da Ana. Para parar, é só responder SAIR.</p></div>' +
+      '<p data-pronto hidden tabindex="-1" style="font-weight:600;margin:0">' + c.pronto + '</p>';
+    var q1 = function (s) { return f.querySelector(s); }, campo = q1("#" + id + "-zap"), aviso = q1("[data-aviso]"), env = q1('[type="submit"]');
     mascaraTel(campo);
-    q1("[data-abrir]").onclick = function () { this.hidden = true; this.style.display = "none"; q1("[data-campo]").hidden = false; campo.focus(); };
+    if (c.botao) q1("[data-abrir]").onclick = function () { this.hidden = true; this.style.display = "none"; q1("[data-campo]").hidden = false; campo.focus(); };
     f.addEventListener("submit", function (e) {
       e.preventDefault(); aviso.textContent = "";
       var d = campo.value.replace(/\D/g, "");
@@ -274,18 +273,52 @@
       campo.removeAttribute("aria-invalid");
       var fim = function (ok) { // só diz "Pronto" quando o número chegou de verdade
         env.disabled = false; if (!ok) { aviso.textContent = "Não consegui enviar agora. Tente de novo ou toque no botão do WhatsApp."; return; }
-        q1("[data-campo]").hidden = true; q1("[data-pronto]").hidden = false; q1("[data-pronto]").focus();
+        q1("[data-campo]").hidden = true; q1("[data-pronto]").hidden = false; q1("[data-pronto]").focus(); deixou = true;
       };
       env.disabled = true;
-      if (TESTE) { log("pediu_fotos_preco", {}); fim(true); }
+      if (TESTE) { log(c.tipo, {}); fim(true); }
       else if (!window.QuirkPixel || !window.QuirkPixel.numero) fim(false);
-      else window.QuirkPixel.numero(d, "isca_fotos_preco", false, fim);
+      else if (window.QuirkPixel.numero(d, c.tipo, false, fim) === false) fim(false);
+    });
+    return f;
+  }
+  var deixou = false; // já deixou o número nesta visita: não pede de novo
+  function iscaFotos() {
+    var ficha = document.querySelector(".corpo .ficha"), hero = document.querySelector(".hero .acoes"), f;
+    if (ficha && document.querySelector('form[data-lead="visita"]')) {
+      f = caixaNumero({ id: "isca", classe: "isca", tipo: "isca_fotos_preco", botao: "Receber fotos e preço deste imóvel no WhatsApp", pronto: "Pronto! Já já a Ana te chama no WhatsApp com as fotos e o valor." });
+      f.style.cssText = "margin:20px 0"; ficha.insertAdjacentElement("afterend", f);
+    } else if (hero && document.querySelector('form[data-lead="encomenda"]')) {
+      f = caixaNumero({ id: "isca", classe: "isca", tipo: "isca_opcoes", escuro: true, botao: "Receber opções no WhatsApp", pronto: "Pronto! Já já a Ana te chama no WhatsApp com as opções." });
+      f.style.cssText = "margin:14px 0 0;max-width:440px"; hero.insertAdjacentElement("afterend", f);
+    }
+  }
+  /* Clicou no WhatsApp e voltou ao site: uma faixa no pé da página oferece que a Ana chame. O botão abre a conversa como sempre. Uma vez por visita. */
+  function voltaDoZap() {
+    var saiu = 0, clicou = false, mostrou = false;
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (a && (a.hasAttribute("data-whatsapp") || ZAP_RE.test(a.href))) clicou = true; }, true);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") { if (clicou) saiu = Date.now(); return; }
+      if (!saiu || mostrou || deixou || Date.now() - saiu < 2000) return;
+      mostrou = true;
+      var w = document.createElement("div"); w.id = "volta-faixa"; w.setAttribute("role", "region"); w.setAttribute("aria-label", "A Ana pode chamar você");
+      w.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fffdf8;color:#14212b;border-top:1px solid #dccfb8;box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:12px 52px calc(12px + env(safe-area-inset-bottom)) 16px";
+      var f = caixaNumero({ id: "volta", classe: "volta", tipo: "volta_whatsapp", rotulo: "Não conseguiu mandar a mensagem? Deixe seu WhatsApp e a Ana te chama.", pronto: "Pronto! Já já a Ana te chama no WhatsApp." });
+      f.style.cssText = "max-width:560px;margin:0 auto"; w.appendChild(f);
+      var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Fechar"); x.textContent = "×";
+      x.style.cssText = "position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;font-size:26px;color:#14212b;cursor:pointer";
+      x.onclick = function () { w.remove(); document.documentElement.classList.remove("volta-aberta"); };
+      w.appendChild(x);
+      var st = document.createElement("style"); st.textContent = "html.volta-aberta .barra,html.volta-aberta #qk-pref{visibility:hidden!important}html.volta-aberta .zap-flutuante{bottom:calc(var(--volta-alt,170px) + 14px)!important}"; document.head.appendChild(st);
+      document.documentElement.classList.add("volta-aberta"); document.body.appendChild(w); log("volta_do_whatsapp", {});
+      var mede = function () { document.documentElement.style.setProperty("--volta-alt", w.offsetHeight + "px"); }; mede(); // o botão redondo sobe e fica livre
+      if (window.ResizeObserver) new ResizeObserver(mede).observe(w);
     });
   }
 
   /* O link flutuante "Preferências de cookies" some enquanto um aviso do número está na tela (Sierra 27/12). Ele continua no rodapé. */
   function avisoLegivel() {
-    var av = document.querySelectorAll("#isca-nota, form[data-lead] input[name=whatsapp] + p"); if (!av.length || !("IntersectionObserver" in window)) return;
+    var av = document.querySelectorAll("#isca-nota, .hero .isca, form[data-lead] input[name=whatsapp] + p"); if (!av.length || !("IntersectionObserver" in window)) return;
     var st = document.createElement("style"); st.textContent = "html.aviso-na-tela #qk-pref{visibility:hidden!important}"; document.head.appendChild(st);
     var vis = new Map(), io = new IntersectionObserver(function (es) {
       es.forEach(function (x) { vis.set(x.target, x.isIntersecting); });
@@ -319,7 +352,7 @@
     document.querySelectorAll("[data-cookies]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); avisoCookies(); });
     });
-    prepararZap(); prepararForms(); iscaFotos(); avisoLegivel(); barraFixa();
+    prepararZap(); prepararForms(); iscaFotos(); avisoLegivel(); voltaDoZap(); barraFixa();
     document.addEventListener("click", cliqueContato);
     log("page_view", { pagina: location.pathname });
   }
