@@ -6,15 +6,6 @@
     var cards = Array.prototype.slice.call(grade.querySelectorAll(".card"));
     var f = { bairro: "", tipo: "", de: "", ate: "", atalho: "", ordem: "" };
     var nomes = { mar: "Pé na areia e até 200 m do mar", flat: "Flats para investir", ate800: "Até R$ 800 mil", alto: "Alto padrão" };
-    var convite = document.getElementById("convite"), visiveis = 0;
-    // O convite ocupa o espaço que sobra na última linha; se a linha estiver cheia, some.
-    function encaixa(n) {
-      visiveis = n; if (!convite) return;
-      var cols = getComputedStyle(grade).gridTemplateColumns.split(" ").length, resto = (cols - (n % cols)) % cols;
-      convite.hidden = resto === 0 || n === 0;
-      convite.style.gridColumn = resto ? "span " + resto : "";
-    }
-    window.addEventListener("resize", function () { encaixa(visiveis); });
     var ativo = document.getElementById("ativo"), contagem = document.getElementById("contagem"), vazio = document.getElementById("vazio");
     function aplicar() {
       var n = 0;
@@ -35,8 +26,6 @@
       } else {
         cards.forEach(function (c) { grade.appendChild(c); });
       }
-      if (convite) grade.appendChild(convite);
-      encaixa(n);
       contagem.textContent = n === 1 ? "1 imóvel" : n + " imóveis";
       vazio.hidden = n > 0;
       var partes = [];

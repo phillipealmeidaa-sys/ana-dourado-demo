@@ -245,12 +245,11 @@ footer .rascunho{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.1);padd
 .visor .ant{left:16px}.visor .prox{right:16px}
 @media (max-width:760px){.visor .seta{display:none}}
 
-/* convite que completa a última linha da vitrine */
-.convite{display:flex;flex-direction:column;justify-content:center;gap:14px;background:var(--mar);color:#fff;border-radius:var(--raio);padding:34px;min-height:260px}
-.convite h3{font-size:clamp(26px,3vw,34px)}
-.convite h3 em{color:var(--dourado-claro)}
-.convite p{margin:0;color:rgba(255,255,255,.78);max-width:460px}
-.convite .btn{align-self:flex-start}
+/* vitrine: a última linha incompleta fica centralizada */
+#grade{display:flex;flex-wrap:wrap;justify-content:center}
+#grade .card{flex:0 0 calc((100% - 52px)/3);min-width:0}
+@media (max-width:980px){#grade .card{flex-basis:calc((100% - 26px)/2)}}
+@media (max-width:640px){#grade .card{flex-basis:100%}}
 .migalha a{display:inline-flex;align-items:center;min-height:40px}
 .retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .corretora img.av{object-fit:cover}

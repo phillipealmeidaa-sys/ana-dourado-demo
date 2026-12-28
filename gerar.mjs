@@ -146,7 +146,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
 <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=optional" rel="stylesheet">
-<link rel="stylesheet" href="${base}assets/estilo.css?v=14">
+<link rel="stylesheet" href="${base}assets/estilo.css?v=15">
 <script>
   /* Configuração de rastreio e contato. IDs de Pixel/GA4/Ads são públicos; nunca coloque senha ou token aqui. */
   window.SITE = {
@@ -168,7 +168,7 @@ function head({ titulo, desc, base, extra = "", caminho = "" }) {
 </script>
 <script async src="https://pixel-quirk.pixel-quirk.workers.dev/p.js" data-chave="pk_ana_7gghEKSbl0R3" data-banner="nao" data-ponte="nao" data-ponte-nome="a Ana Dourado (corretora, CRECI PB 16673F)" data-ponte-contato="(83) 98631-4748" data-politica="https://anadourado.com.br/privacidade.html"></script><!-- Pixel Quirk: rastreamento próprio (mapa de calor, cliques, origem) -->
 <script src="${base}assets/site.js?v=17" defer></script>
-<script src="${base}assets/imoveis.js?v=13" defer></script>
+<script src="${base}assets/imoveis.js?v=14" defer></script>
 ${extra}
 </head>`;
 }
@@ -308,7 +308,6 @@ ${topo("")}
     <div class="ativo" id="ativo" hidden><span></span><button type="button" data-limpar>Ver todos</button></div>
     <div class="grade" id="grade">
     ${IMOVEIS.map((i) => card(i, "")).join("\n    ")}
-    <div class="convite" id="convite"><h3>Procurando algo <em>diferente?</em></h3><p>A Ana tem outras opções em Cabedelo e João Pessoa além destas. Conte o que você procura.</p><a class="btn btn-ouro" href="#encomende">Encomendar meu imóvel</a></div>
     </div>
     <div class="vazio" id="vazio" hidden><p>Nenhum imóvel com esse filtro agora.</p><button type="button" class="btn btn-linha" data-limpar>Ver todos os imóveis</button> <a class="btn btn-ouro" href="#encomende">Encomendar o meu</a></div>
   </div>
