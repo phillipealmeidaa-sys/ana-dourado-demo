@@ -33,6 +33,18 @@ const IMOVEIS = [
     detalhes: ["2 quartos, sendo 1 suíte", "Sala para 2 ambientes, com varanda", "Dependência completa (DCE)", "1 vaga de garagem", "9º andar", "A 350 metros da orla"],
     lazer: ["Piscina", "Churrasqueira em espaço bem ventilado", "Portaria 24 horas", "Elevador"],
     local: "Em Intermares, em Cabedelo/PB, a 350 metros da orla.", tags: "ate800" },
+  { slug: "apto-praia-do-poco", tipo: "Apartamento", bairro: "Poço", cidade: "Cabedelo", preco: 359000, area: 90, quartos: 2, suites: 0, vagas: 1, mar: "Perto da praia", capa: 1,
+    titulo: "Apartamento com varandas na Praia do Poço", chamada: "90 m², com varanda nos quartos",
+    texto: "Apartamento de 90 m² na Praia do Poço, em Cabedelo, perto da praia e do comércio. São 2 quartos com varandas grandes, sala, cozinha, dependência completa (DCE) e 1 vaga de garagem. Fica no 3º andar, com acesso por escada. Serve para morar ou para investir.",
+    detalhes: ["2 quartos com varandas grandes", "Dependência completa (DCE)", "1 vaga de garagem", "3º andar, com acesso por escada", "Perto da praia"],
+    lazer: [],
+    local: "Na Praia do Poço, em Cabedelo/PB, perto da praia e do comércio: padaria, mercadinho, farmácia, escola, igreja e posto de gasolina.", tags: "ate800" },
+  { slug: "apto-ponta-de-campina-resort", tipo: "Apartamento", bairro: "Ponta de Campina", cidade: "Cabedelo", preco: 770000, area: 58, quartos: 2, suites: 1, vagas: 1, mar: "250 m da praia", capa: 1,
+    titulo: "Apartamento com lazer de resort em Ponta de Campina", chamada: "Lazer de resort, a 250 m da praia",
+    texto: "Apartamento de 58 m² em Ponta de Campina, em Cabedelo, a 250 metros da praia. São 2 quartos (1 suíte) e 1 vaga de garagem. Fica em um residencial resort, com tudo para deixar a rotina mais prática: minimercado, lavanderia OMO e portaria 24 horas. Serve para morar ou para investir.",
+    detalhes: ["2 quartos, sendo 1 suíte", "1 vaga de garagem", "Residencial resort", "A 250 metros da praia"],
+    lazer: ["Piscina", "Churrasqueira", "Gazebo", "Lounge", "Sala de jogos", "Salão de festas", "Brinquedoteca", "Minimercado", "Lavanderia OMO", "Portaria 24 horas"],
+    local: "Em Ponta de Campina, em Cabedelo/PB, a 250 metros da praia.", tags: "ate800" },
   { slug: "apto-intermares-elevador", tipo: "Apartamento", bairro: "Intermares", cidade: "Cabedelo", preco: 550000, area: 93, vagas: 1, mar: "", capa: 1, video: "apto-intermares-elevador",
     titulo: "Apartamento com elevador em Intermares", chamada: "93 m² com piscina no terraço do prédio",
     texto: "Apartamento de 93 m² em Intermares, em Cabedelo, com bom espaço interno, 1 vaga de garagem e elevador. O prédio tem piscina no terraço. Fica perto de academias, praças, padarias, da BR e de outros serviços.",
@@ -416,7 +428,7 @@ function pagina(im) {
     im.quartos ? [ "cama", `${im.quartos}`, "quartos" ] : (im.tipo === "Flat" ? (im.porteira ? [ "cama", "Mobiliado", "porteira fechada" ] : [ "cama", "Studio", "mobiliado" ]) : null),
     im.suites ? [ "suite", `${im.suites}`, im.suites > 1 ? "suítes" : "suíte" ] : null,
     im.vagas ? [ "carro", `${im.vagas}`, im.vagas > 1 ? "vagas" : "vaga" ] : null,
-    im.mar ? [ "onda", im.mar.replace(/ d[ao] (mar|praia|orla)$/, ""), /^\d/.test(im.mar) ? im.mar.replace(/^\d+ m /, "") : "localização" ] : null,
+    im.mar ? [ "onda", im.mar.replace(/ d[ao] (mar|praia|orla)$/, ""), /^\d/.test(im.mar) ? im.mar.replace(/^\d+ m /, "") : (im.mar.match(/^Perto (d[ao] .+)$/) || [ , "localização" ])[1] ] : null,
   ].filter(Boolean).map(([i, b, s]) => `<div>${ico(i)}<span><b>${esc(b)}</b>${esc(s)}</span></div>`).join("");
   const galeria = fotos.slice(0, 5).map((n, k) => `<button type="button" data-abre="${k}" aria-label="Ampliar foto ${k + 1} de ${total}"><img src="${base}img/${im.slug}/${num(n)}${k === 0 ? "" : "-p"}.webp"${k === 0 ? ` srcset="${base}img/${im.slug}/${num(n)}-p.webp 720w, ${base}img/${im.slug}/${num(n)}.webp 1600w" sizes="(max-width:760px) 86vw, 60vw" fetchpriority="high"` : ` loading="lazy"`} alt="${esc(im.titulo)}, foto ${k + 1}"></button>`).join("")
 ;
@@ -448,7 +460,7 @@ ${topo(base)}
     ${im.video ? `<div class="bloco"><h2>Vídeo do imóvel</h2><video class="video-imovel" controls playsinline preload="none" poster="${base}video/${im.video}.webp"><source src="${base}video/${im.video}.mp4" type="video/mp4">Seu navegador não abre o vídeo.</video></div>` : ""}
     <div class="bloco"><h2>Sobre o imóvel</h2><p>${esc(im.texto)}</p></div>
     <div class="bloco"><h2>Detalhes</h2><ul class="lista">${im.detalhes.map((d) => `<li>${ico("check")}<span>${esc(d)}</span></li>`).join("")}</ul></div>
-    <div class="bloco"><h2>Lazer e comodidades</h2><ul class="lista">${im.lazer.map((d) => `<li>${ico("check")}<span>${esc(d)}</span></li>`).join("")}</ul></div>
+    ${im.lazer.length ? `<div class="bloco"><h2>Lazer e comodidades</h2><ul class="lista">${im.lazer.map((d) => `<li>${ico("check")}<span>${esc(d)}</span></li>`).join("")}</ul></div>` : ""}
     <div class="bloco"><h2>Localização</h2><p>${esc(im.local)}</p>
       <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${im.bairro}, ${im.cidade} - PB`)}" target="_blank" rel="noopener">${ico("pin")}Ver ${esc(im.bairro)} no mapa</a>
       <p style="font-size:14px;color:var(--suave);margin-top:10px">O endereço exato é passado no agendamento da visita.</p></div>
